@@ -90,3 +90,90 @@ func (solver Solver) SolveFirst() string {
 
 	return strconv.Itoa(accessible)
 }
+
+func (solver Solver) SolveSecond() string {
+	lines, _ := solver.GetPuzzleInput()
+
+	width := len(lines[0])
+	height := len(lines)
+
+	removed := make([]bool, height*width)
+	removedCount := 0
+
+	hasRemovedAtLeastOne := true
+	for hasRemovedAtLeastOne {
+		hasRemovedAtLeastOne = false
+
+		for i, line := range lines {
+			var top string
+			var bottom string
+
+			if i > 0 {
+				top = lines[i-1]
+			}
+
+			if i < len(lines)-1 {
+				bottom = lines[i+1]
+			}
+
+			for j, position := range line {
+				if string(position) != "@" || removed[(height*i)+j] == true {
+					continue
+				}
+
+				rolls := 0
+				hasLeft := j > 0
+				hasRight := j < len(line)-1
+
+				// left
+				if hasLeft && string(line[j-1]) == "@" && removed[(height*i)+(j-1)] == false {
+					rolls++
+				}
+
+				// right
+				if hasRight && string(line[j+1]) == "@" && removed[(height*i)+(j+1)] == false {
+					rolls++
+				}
+
+				// top left
+				if top != "" && hasLeft && string(top[j-1]) == "@" && removed[(height*(i-1))+(j-1)] == false {
+					rolls++
+				}
+
+				// top middle
+				if top != "" && string(top[j]) == "@" && removed[(height*(i-1))+(j)] == false {
+					rolls++
+				}
+
+				// top right
+				if top != "" && hasRight && string(top[j+1]) == "@" && removed[(height*(i-1))+(j+1)] == false {
+					rolls++
+				}
+
+				// bottom left
+				if bottom != "" && hasLeft && string(bottom[j-1]) == "@" && removed[(height*(i+1))+(j-1)] == false {
+					rolls++
+				}
+
+				// bottom middle
+				if bottom != "" && string(bottom[j]) == "@" && removed[(height*(i+1))+(j)] == false {
+					rolls++
+				}
+
+				// bottom right
+				if bottom != "" && hasRight && string(bottom[j+1]) == "@" && removed[(height*(i+1))+(j+1)] == false {
+					rolls++
+				}
+
+				// check if removable
+				if rolls < 4 {
+					removed[i*height+j] = true
+					removedCount++
+					hasRemovedAtLeastOne = true
+				}
+			}
+		}
+	}
+
+	return strconv.Itoa(removedCount)
+}
