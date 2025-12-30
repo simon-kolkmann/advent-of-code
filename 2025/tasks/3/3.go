@@ -22,26 +22,46 @@ func (solver Solver) SolveFirst() string {
 	sum := 0
 
 	for _, bank := range lines {
-		m1 := 0
-		m2 := 0
-
-		for i, battery := range bank {
-			battery := utils.UnsafeAtoi(string(battery))
-
-			if m1 < battery && i < len(bank)-1 {
-				m2 = 0
-				m1 = battery
-				continue
-			}
-
-			if m2 < battery {
-				m2 = battery
-			}
-		}
-
-		joltage := utils.UnsafeAtoi(strconv.Itoa(m1) + strconv.Itoa(m2))
-		sum += joltage
+		sum += GetJoltage(bank, 2)
 	}
 
 	return strconv.Itoa(sum)
+}
+
+func (solver Solver) SolveSecond() string {
+	lines, _ := solver.GetPuzzleInput()
+
+	sum := 0
+
+	for _, bank := range lines {
+		sum += GetJoltage(bank, 12)
+	}
+
+	return strconv.Itoa(sum)
+}
+
+func GetJoltage(bank string, batteries int) int {
+	joltage := ""
+	left := 0
+	right := len(bank) - batteries
+
+	for right < len(bank) {
+		haystack := bank[left : right+1]
+		max, idx := 0, 0
+
+		for i := len(haystack) - 1; i >= 0; i-- {
+			battery := utils.UnsafeAtoi(string(haystack[i]))
+			if battery >= max {
+				max = battery
+				idx = i + 1
+			}
+		}
+
+		left += idx
+		right++
+
+		joltage += strconv.Itoa(max)
+	}
+
+	return utils.UnsafeAtoi(joltage)
 }
