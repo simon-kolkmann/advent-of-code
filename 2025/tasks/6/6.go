@@ -58,38 +58,44 @@ func (solver Solver) SolveSecond() string {
 	operationsIdx := regexp.MustCompile(`[+*]{1}\s+`).FindAllStringIndex(lineWithOperations, -1)
 	solutions := make([]int, 0)
 
+	// for every column, from right to left...
 	for column := len(operations) - 1; column >= 0; column-- {
 		operation := operations[column]
 		operationIdx := operationsIdx[column]
 
+		// calculate the width of the column
 		var width int
 		if column == len(operations)-1 {
 			// the rightmost operation does not have an additional trailing whitespace
 			width = len(operation)
 		} else {
-			// every other operation has one, subtract it from the width
+			// every other operation has one (as a separator to the next column),
+			// subtract it from the width
 			width = len(operation) - 1
 		}
 
+		// find the start & end indicies of the column
+		start := operationIdx[0]
+		end := start + width
+
 		numbers := make([]string, 0)
 
+		// construct the top-to-bottom numbers within the column
 		// for every character, from right to left...
 		for i := width - 1; i >= 0; i-- {
 			var numberTopToBottom string
 
-			// for each line, excluding the last one with the operations...
+			// for each line, except the last one with the operations...
 			for j := 0; j < len(lines)-1; j++ {
+				// construct the top-to-bottom number
 				line := lines[j]
 
-				start := operationIdx[0]
-				end := start + width
-
-				number := string(line[start:end][i])
+				cell := string(line[start:end])
+				number := string(cell[i])
 
 				if number != "" {
 					numberTopToBottom += number
 				}
-
 			}
 
 			numbers = append(numbers, numberTopToBottom)
