@@ -47,17 +47,17 @@ func GetJoltage(bank string, batteries int) int {
 
 	for right < len(bank) {
 		haystack := bank[left : right+1]
-		max, idx := 0, 0
+		max, nextLeft := 0, 0
 
-		for i := len(haystack) - 1; i >= 0; i-- {
-			battery := utils.UnsafeAtoi(string(haystack[i]))
-			if battery >= max {
+		for i, battery := range haystack {
+			battery := utils.UnsafeAtoi(string(battery))
+			if battery > max {
 				max = battery
-				idx = i + 1
+				nextLeft = left + i + 1
 			}
 		}
 
-		left += idx
+		left = nextLeft
 		right++
 
 		joltage += strconv.Itoa(max)
