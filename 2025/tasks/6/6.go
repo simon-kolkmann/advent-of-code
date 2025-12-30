@@ -47,12 +47,7 @@ func (solver Solver) SolveFirst() string {
 		}
 	}
 
-	sum := 0
-	for _, v := range solutions {
-		sum += v
-	}
-
-	return strconv.Itoa(sum)
+	return strconv.Itoa(utils.Sum(solutions))
 }
 
 func (solver Solver) SolveSecond() string {
@@ -103,33 +98,19 @@ func (solver Solver) SolveSecond() string {
 		solutions = append(solutions, SolveProblem(numbers, operation))
 	}
 
-	sum := 0
-	for _, v := range solutions {
-		sum += v
-	}
-
-	return strconv.Itoa(sum)
+	return strconv.Itoa(utils.Sum(solutions))
 }
 
 func SolveProblem(numbers []string, operation string) int {
 	operation = strings.TrimSpace(operation)
-	solution := 0
 
-	for _, number := range numbers {
-		number = strings.TrimSpace(number)
-
-		if operation == "+" {
-			solution += utils.UnsafeAtoi(number)
-		}
-
-		if operation == "*" {
-			if solution == 0 {
-				solution += utils.UnsafeAtoi(number)
-			} else {
-				solution *= utils.UnsafeAtoi(number)
-			}
-		}
+	switch operation {
+	case "+":
+		return utils.Sum(numbers)
+	case "*":
+		return utils.Multiply(numbers)
+	default:
+		panic("unknown operation")
 	}
 
-	return solution
 }
