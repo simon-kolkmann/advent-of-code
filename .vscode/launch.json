@@ -13,6 +13,16 @@
       "program": "${workspaceFolder}/2025",
       "output": "${workspaceFolder}/.vscode/debug.bin",
       "args": ["-puzzle", "${input:puzzle}"]
+    },
+    {
+      "name": "Debug Go tests (current package)",
+      "type": "go",
+      "request": "launch",
+      "mode": "test",
+      "program": "${fileDirname}",
+      "cwd": "${workspaceFolder}/2026",
+      "console": "integratedTerminal",
+      "output": "${workspaceFolder}/.vscode/debug.bin",
     }
   ],
   "inputs": [
