@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"time"
 
 	"simon.kolkmann.dev/advent-of-code/2026/tasks"
 )
@@ -16,8 +17,20 @@ func main() {
 	if solver != nil {
 		input, _ := solver.GetPuzzleInput()
 		fmt.Println("Solving Task " + strconv.Itoa(solver.GetPuzzleNumber()) + ":")
-		fmt.Println("First: " + solver.SolveFirst(input))
-		fmt.Println("Second: " + solver.SolveSecond(input))
+
+		var start time.Time
+		var elapsed time.Duration
+		var answer string
+
+		start = time.Now()
+		answer = solver.SolveFirst(input)
+		elapsed = time.Since(start)
+		fmt.Printf("First: %s (%s)\n", answer, elapsed)
+
+		start = time.Now()
+		answer = solver.SolveSecond(input)
+		elapsed = time.Since(start)
+		fmt.Printf("Second: %s (%s)\n", answer, elapsed)
 	} else {
 		fmt.Println("The requested puzzle (" + strconv.Itoa(puzzle) + ") has no solution (yet).")
 	}
